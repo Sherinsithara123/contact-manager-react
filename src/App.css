@@ -1,0 +1,190 @@
+/* --- 1. Variables & Global Setup --- */
+:root {
+  --primary-accent: #8ec5fc;
+  --secondary-accent: #e0c3fc;
+  --bg-color: #f8f9fa;
+  --sidebar-bg: #ffffff;
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+  --card-bg: #ffffff;
+  --glass-effect: rgba(255, 255, 255, 0.8);
+}
+
+/* --- 2. Main Layout (Split Screen) --- */
+.app-container {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  height: 100vh;
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+/* Sidebar Section */
+.sidebar {
+  background: var(--sidebar-bg);
+  padding: 40px 30px;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.02);
+  z-index: 10;
+}
+
+.sidebar-header h1 {
+  font-size: 2rem;
+  background: linear-gradient(100deg, var(--secondary-accent), var(--primary-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+
+.sidebar-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+/* Main Content Area */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+}
+
+.top-bar {
+  padding: 25px 40px;
+  background: var(--glass-effect);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 40px;
+}
+
+/* --- 3. The Contact Card (Improved Grid & Design) --- */
+.contact-list-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.contact-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(0,0,0,0.03);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+/* Card Header (Avatar + Name) */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--secondary-accent), var(--primary-accent));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.user-info h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.company-tag {
+  font-size: 0.85rem;
+  color: var(--primary-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Card Body */
+.card-body {
+  border-top: 1px solid #f8f9fa;
+  padding-top: 12px;
+}
+
+.email-row {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bio-text {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* --- 4. Inputs & Forms --- */
+input, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1.5px solid #edf2f7;
+  border-radius: 12px;
+  background: #fdfdfd;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 3px rgba(142, 197, 252, 0.1);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+/* Responsive Fix for Mobile */
+@media (max-width: 850px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .sidebar {
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+}
